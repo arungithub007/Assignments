@@ -1,3 +1,6 @@
+Name: Arun C G
+Designation: Devops Engineer
+
 # Final Task Details
 
 # You are required to build the following using Python and MySQL:
@@ -98,6 +101,8 @@ class Contact:
         self.connectionobj.close()
         print("connection closed")
 
+#--------------------------------------------------------------------------------
+
 # CLI_for_Contact.py 
 from ContactApp import Contact
 
@@ -145,9 +150,9 @@ while 1:
 # o Store notes securely in MySQL
 #========================================================================================#
 
-# for encryption Encryption and secure notes app i have done
-1. pip install cryptography
-2. pip install python-dotenv
+#Note: for encryption Encryption and secure notes app i have done
+#1. pip install cryptography
+#2. pip install python-dotenv
  
 
 
@@ -224,6 +229,7 @@ class NoteApp:
         self.cursor.close()
         self.connection.close()
 
+Note:-
 #Generated a fernet key in separeate python file
 from cryptography.fernet import Fernet
 print(Fernet.generate_key().decode())
@@ -278,4 +284,4 @@ while True:
         print("Invalid choice, please try again.")
 
 
-# git repo link: 
+# git repo link: https://github.com/arungithub007/Assignments# 
