@@ -1,0 +1,246 @@
+Name : Arun C G
+Designation : Devops 
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 1: Python Functions                                                                                        ||
+||                                                                                                                 ||
+|| Objective: Understand function creation, arguments, and return values.                                          ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+Write a short note explaining:
+
+1. What is a Function?
+--> A function is a reusable block of code that performs a specific task. It allows you to organize your code into smaller, manageable pieces, making it easier to read and maintain. Functions can take input in the form of parameters, perform operations on that input, and return a result. They help in reducing code duplication and improving code modularity.
+
+2. Difference between In-built Functions and User Defined Functions
+--> In-built functions are functions that are provided by the Python language itself. They are always available for use and perform common tasks, such as `print()`, `len()`, and `type()`. 
+    
+    User Defined Functions, on the other hand, are functions that you create yourself to perform specific tasks that are not covered by in-built functions. You define them using the `def` keyword, and they can take parameters and return values based on your requirements.
+    
+
+2. Create and demonstrate a User Defined Function using the following syntax:
+
+def fnName():
+block of code
+
+--> Here is an example of a user-defined function that takes no parameters and prints a greeting message:
+
+def greet():
+    print("Hello, welcome to Python functions!")
+greet()  # Output: Hello, welcome to Python functions!
+
+In this example, the function `greet` is defined without any parameters. When called, it executes the block of code inside the function, which prints a greeting message to the console. 
+you can call this function multiple times to display the greeting message whenever needed. 
+
+
+3. Demonstrate the following concepts with separate examples:
+
+Parameters and Arguments
+
+> Define a function with parameters
+--> Here is an example of a function that takes parameters:
+
+def add(a, b):
+    return a + b
+In this example, the function `add` takes two parameters, `a` and `b`, which are used to perform the addition operation.
+
+
+> Pass arguments while calling the function
+result = add(5, 3)
+print(result)  # Output: 8
+
+
+
+Positional Arguments
+
+> Show that order matters
+def subtract(a, b):
+    return a - b
+result1 = subtract(10, 4)  # Output: 6
+result2 = subtract(4, 10)  # Output: -6
+In this example, the order of the arguments matters. When we call `subtract(10, 4)`, it subtracts 4 from 10, giving us 6. However, when we call `subtract(4, 10)`, it subtracts 10 from 4, resulting in -6. This demonstrates that the order of positional arguments affects the outcome of the function.
+
+
+Keyword Arguments
+> Show that order does not matter when using keywords
+
+def multiply(x, y):
+    return x * y
+result1 = multiply(x=5, y=3)  # Output: 15
+result2 = multiply(y=3, x=5)  # Output: 15
+In this example, we use keyword arguments to call the `multiply` function. The order of the arguments does not matter because we specify the parameter names (x and y) when passing the values. Both calls to `multiply` will yield the same result of 15, demonstrating that the order of keyword arguments does not affect the outcome of the function.
+
+
+Default Arguments
+> Create a function with default parameter value
+
+def greet(name="Guest"):
+    print(f"Hello, {name}!")
+greet()  # Output: Hello, Guest!
+greet("Alice")  # Output: Hello, Alice!
+In this example, the `greet` function has a default parameter value of "Guest". If we call the function without providing an argument, it will use the default value and print "Hello, Guest!". However, if we provide an argument (like "Alice"), it will override the default value and print "Hello, Alice!".
+
+
+Variable Length Arguments
+> Use *args
+def fnName(*para):
+
+--> Here is an example of a function that uses *args to accept a variable number of arguments:
+def sum_all(*numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total
+result = sum_all(1, 2, 3, 4)  # Output: 10
+In this example, the `sum_all` function takes a variable number of arguments using *args. It iterates through the `numbers` tuple and sums them up, returning the total. We can call this function with any number of arguments, and it will correctly calculate the sum.
+
+
+Return Keyword
+- Create a function that:
+
+> Stops execution using return
+def check_positive(num):
+    if num > 0:
+        return "Positive"
+    elif num < 0:
+        return "Negative"
+    else:
+        return "Zero"
+result = check_positive(5)  # Output: Positive
+result = check_positive(-3)  # Output: Negative
+result = check_positive(0)  # Output: Zero
+In this example, the `check_positive` function uses the `return` keyword to stop execution and return a value based on the input number. If the number is greater than 0, it returns "Positive". If it's less than 0, it returns "Negative". If it's equal to 0, it returns "Zero". The function can be called with different numbers to check their positivity or negativity.
+
+
+Returns a value to the caller
+> Store the returned value in a variable and print it
+def square(num):
+    return num * num
+result = square(4)  # Output: 16
+print(result)  # Output: 16
+In this example, the `square` function takes a number as input and returns its square. We call the function with the argument 4, which returns 16. We then store this returned value in the variable `result` and print it, displaying the output of 16.
+
+
+
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 2: SQL- Aggregation & Grouping                                                                             ||
+||                                                                                                                 ||
+|| Objective: Practice aggregate functions and grouping data.                                                      ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+
+
+1. Create a database named aggregation_db.
+--> USE aggregation_db;
+
+2. Create a table named employees with the following columns:
+
+o emp_id > INT (PRIMARY KEY)
+
+emp_name > VARCHAR(50)
+
+salary > FLOAT
+
+department > VARCHAR(50)
+
+--> CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary FLOAT,
+    department VARCHAR(50)
+);
+
+
+3. Insert at least 6 records with repeated department names.
+-->     INSERT INTO employees (emp_id, emp_name, salary, department) VALUES
+            (1, 'Yash', 60000, 'HR'),
+            (2, 'Sudeep', 70000, 'IT'),
+            (3, 'Charan', 80000, 'IT'),
+            (4, 'Surya', 50000, 'HR'),
+            (5, 'Karthi', 90000, 'Finance'),
+            (6, 'Frank', 30000, 'Finance');
+
+4. Write SQL queries demonstrating the following Aggregate Functions:
+
+. COUNT() > Count total employees
+--> SELECT COUNT(*) AS total_employees FROM employees;
+        | TotalEmployees|
+        |---------------|
+        |       6       |
+
+. MAX() > Highest salary
+--> SELECT MAX(salary) AS highest_salary FROM employees;
+        |HighestSalary|
+        |-------------|
+        |   90000     |
+
+
+. MIN() > Lowest salary
+--> SELECT MIN(salary) AS lowest_salary FROM employees;
+        |LowestSalary|
+        |------------|
+        |   30000    |
+
+
+. SUM() > Total salary
+--> SELECT SUM(salary) AS total_salary FROM employees;
+        |TotalSalary|
+        |-----------|
+        | 380000    |
+
+. AVG() > Average salary
+--> SELECT AVG(salary) AS average_salary FROM employees;
+        |AverageSalary|
+        |-------------|
+        | 63333.33    |
+
+5. Write queries using GROUP BY:
+Find total salary department-wise
+--> SELECT department, SUM(salary) AS total_salary FROM employees GROUP BY department;
+        |Department|TotalSalary|
+        |----------|-----------|
+        |   HR     | 110000    |
+        |   IT     | 150000    |
+        | Finance  | 120000    |
+
+
+Find average salary department-wise
+--> SELECT department, AVG(salary) AS average_salary FROM employees GROUP BY department;
+        |Department|AverageSalary|
+        |----------|-------------|
+        |   HR     | 55000       |
+        |   IT     | 75000       |
+        | Finance  | 60000       |
+
+Count employees department-wise
+--> SELECT department, COUNT(*) AS employee_count FROM employees GROUP BY department;
+        |Department|EmployeeCount|
+        |----------|-------------|
+        |   HR     |      2      |
+        |   IT     |      2      |
+        | Finance  |      2      |
+
+6. Demonstrate difference between:
+
+WHERE Clause
+
+. Filter rows before grouping
+--> SELECT * FROM employees WHERE salary > 50000;
+        |emp_id|emp_name|salary|department|
+        |------|--------|------|----------|
+        |  1   | Yash   |60000 | HR       |
+        |  2   | Sudeep |70000 | IT       |
+        |  3   | Charan |80000 | IT       |
+        |  5   | Karthi |90000 | Finance  |
+
+HAVING Clause
+
+. Filter groups after GROUP BY
+--> SELECT department, COUNT(*) AS EmployeeCount FROM employees GROUP BY department HAVING COUNT(*) > 1;
+        |Department|EmployeeCount|
+        |----------|-------------|
+        |   HR     |      2      |
+        |   IT     |      2      |
+        | Finance  |      2      |
+
+

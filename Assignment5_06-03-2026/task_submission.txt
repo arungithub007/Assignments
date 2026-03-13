@@ -1,0 +1,239 @@
+Name:- Arun C 
+Designation:- Devops
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 1: SQL- Subqueries                                                                                         ||
+||                                                                                                                 ||
+|| Objective: Understand how to use queries inside other queries to retrieve data.                                 ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+1. Create a database named subquery_db.
+--> CREATE DATABASE subquery_db;
+
+2. Create a table named employees with the following columns:
+
+ emp_id + INT (PRIMARY KEY)
+
+ emp_name + VARCHAR(50)
+
+ salary > FLOAT
+
+ department +VARCHAR(50)
+
+-->
+
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary FLOAT,
+    department VARCHAR(50)
+);
+
+
+3. Insert at least 6 records into the table.
+-->
+INSERT INTO employees (emp_id, emp_name, salary, department) VALUES
+(1, 'Mahesh', 55000, 'HR'),
+(2, 'Smrithi', 60000, 'IT'),
+(3, 'Chandan', 50000, 'IT'),
+(4, 'Rishab', 80000, 'Finance'),
+(5, 'Eshvar', 65000, 'HR'),
+(6, 'Babu', 55000, 'Finance');
+
+4. Write SQL queries demonstrating the following types of Subqueries:
+
+Single Row Subquery
+
+. Example: Find employees whose salary is greater than the average salary
+
+--> 
+SELECT emp_name, salary 
+FROM employees 
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+
+Multiple Row Subquery
+
+. Use operators such as:
+
+0 IN
+
+o ANY
+
+o ALL
+
+Example scenarios:
+
+Emplyees greater than avg salary in total
+
+SELECT emp_name, salary, department
+FROM employees 
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+    |EmpName|Salary|Department|
+    |------|------|----------|
+    |Rishab|80000 |Finance   |
+    |Eshvar|65000 |HR        |
+
+
+. Employees whose salary is greater than ANY salary in a department
+
+SELECT emp_name, salary, department
+FROM employees 
+WHERE salary > ANY (SELECT salary FROM employees WHERE department = 'IT');
+
+    |EmpName|Salary|Department|
+    |------ |------|----------|
+    |Mahesh |55000 |HR        |
+    |Smrithi|60000 |IT        |
+    |Rishab |80000 |Finance   |
+    |Eshvar |65000 |HR        |
+    |Babu   |55000 |Finance   |
+    
+
+. Employees whose salary is greater than ALL salaries in a department
+
+SELECT emp_name, salary, department
+FROM employees 
+WHERE salary > ALL (SELECT salary FROM employees WHERE department = 'HR');
+
+    |EmpName|Salary|department|
+    |------|------|----------|
+    |Rishab|80000 | Finance  |
+
+Correlated Subquery
+
+. Write a query where the inner query depends on the outer query
+
+. Example: Find employees whose salary is greater than the average salary of their own department
+
+SELECT emp_name, salary, department
+FROM employees e1 
+WHERE salary > (SELECT AVG(salary) FROM employees e2 WHERE e1.department = e2.department);
+
+    |EmpName|Salary|Department|
+    |------ |------|----------|
+    |Smrithi|60000 |IT        |
+    |Rishab |80000 |Finance   |
+    |Eshvar |65000 |HR        |
+
+
+
+Note: In a subquery, the inner query executes first, and its result is used by the outer query.
+
+
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 2:  Python -Strings                                                                                        ||
+||                                                                                                                 ||
+|| Objective:  Practice string operations and built-in string methods.                                             ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+1. Write a short note explaining:
+
+What is a String?
+--> A string is a sequence of characters enclosed in quotes (single, double, or triple). It is used to represent text in programming.
+
+ String properties:
+
+* Iterable :- means you can loop through each character in the string using a for loop or other iteration methods.
+
+* Immutable :- means once a string is created, it cannot be changed. Any operation that modifies a string will create a new string instead
+
+* Ordered :- means the characters in a string have a specific position, and you can access them using indices.
+
+2. Demonstrate String Operations:
+
+* Concatenation:
+str1 = "Hello, "
+str2 = "World!"
+print("hello, " + "world!")  # Output: Hello, World!
+
+print(str1 + str2) # str1 now becomes "Hello, World!"
+print(str1)  # Output: Hello, World!
+
+str1 += str2  # str1 now becomes "Hello, World!"
+print(str1)  # Output: Hello, World!
+
+difference between += and = is:
+--> = is used to assign a value to a variable, while += is used to append a value to an existing variable.
+
+Repetition
+#str1 * 3
+str1 = "Hello! "
+print(str1 * 3)  # Output: Hello! Hello! Hello!
+
+
+3. Demonstrate the following Built-in String Methods:
+
+# .upper()
+--> 
+str1 = "hello, world!"
+print(str1.upper())  # Output: HELLO, WORLD!
+
+# .lower()
+--> 
+str1 = "HELLO, WORLD!"
+print(str1.lower())  # Output: hello, world!
+
+
+# .title()
+--> 
+str1 = "hello, world!"
+print(str1.title())  # Output: Hello, World!
+
+# .capitalize()
+--> 
+str1 = "hello, world!"
+print(str1.capitalize())  # Output: Hello, world!
+
+4. Demonstrate Whitespace Removal Methods:
+
+# .strip()
+--> 
+str1 = "   Hello, World!   "
+print(str1.strip())  # Output: "Hello, World!" (removes leading and trailing whitespace)
+
+# .lstrip()
+--> 
+str1 = "   Hello, World!   "
+print(str1.lstrip())  # Output: "Hello, World!   " (removes leading whitespace)
+
+# .rstrip()
+--> 
+str1 = "   Hello, World!   "
+print(str1.rstrip())  # Output: "   Hello, World!" (removes trailing whitespace)
+
+5. Demonstrate Other String Methods:
+
+# .replace(old, new)
+--> 
+str1 = "Hello, World!"
+print(str1.replace("World", "Python"))  # Output: Hello, Python!
+
+
+# .split(breakChar) >splits string into multiple substrings stored in a list
+str1 = "Hello, World!"
+print(str1.split(", "))  # Output: ['Hello', 'World!']
+
+# .join(iterable) +joins elements of iterable into a string
+--> 
+str_list = ["Hello", "World!"]
+print(", ".join(str_list))  # Output: Hello, World!
+
+
+6. Demonstrate Formatted Strings (f-strings):
+-->  
+Example:
+name = "John"
+age = 25
+print(f"My name is {name} and I am {age} years old") # Output: My name is John and I am 25 years old
+
+name = "Arun"
+birthdate = 19-05-1997
+print(f"my name is {name} and my bithdate is {birthdate}") # Output: my name is Arun and my birthdate is 19-05-1997
+
+
+
+
+

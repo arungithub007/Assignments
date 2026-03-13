@@ -1,0 +1,377 @@
+Name: - Arun C G
+Designation: - Devops Engineer
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+| | Task 1: SQL - Joins                                                                                                                      ||
+| |                                                                                                                                          ||
+| | Objective: Understand how to combine data from multiple multiple tables using joins.                                                     ||
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == =
+
+    1. Create a database named joins_db.
+    - -> CREATE DATABASE joins_db;
+
+    2. Create two tables:
+Table 1: departments
+
+    . dept_id > INT(PRIMARY KEY)
+
+    · dept_name > VARCHAR(50)
+
+    --> --Departments table
+        CREATE TABLE departments(
+            dept_id INT PRIMARY KEY,
+            dept_name VARCHAR(50)
+        );
+
+Table 2: employees
+
+    · emp_id > INT(PRIMARY KEY)
+
+    · emp_name > VARCHAR(50)
+
+    · salary > FLOAT
+
+    · dept_id > INT(Foreign Key reference)
+
+    --> --Employees table
+        CREATE TABLE employees(
+            emp_id INT PRIMARY KEY,
+            emp_name VARCHAR(50),
+            salary FLOAT,
+            dept_id INT,
+            FOREIGN KEY(dept_id) REFERENCES departments(dept_id)
+        );
+
+
+3. Insert at least 5 records in each table.
+    --> --Insert records into departments
+        INSERT INTO departments(dept_id, dept_name) VALUES
+        (1, 'HR'),
+        (2, 'Engineering'),
+        (3, 'Marketing'),
+        (4, 'Sales'),
+        (5, 'Finance');
+
+        | dept_id  |   dept_name |
+        |--------- | ------------|
+        |     1    | HR          |
+        |     2    | Engineering |
+        |     3    | Marketing   |
+        |     4    | Sales       |
+        |     5    | Finance     |
+
+    --> --Insert records into employees
+        INSERT INTO employees(emp_id, emp_name, salary, dept_id) VALUES
+        (11, 'Bhaskar', 30000, 1),
+        (12, 'Samrat', 54000, 2),
+        (13, 'Naresh', 45000, 3),
+        (14, 'Ramana', 55000, 4),
+        (15, 'Suresh', 35000, 5);
+
+        | emp_id | emp_name | salary | dept_id |
+        |------  | -------- | ------ | --------|
+        |   11   |  Bhaskar |  30000 |    1    |
+        |   12   |  Samrat  |  54000 |    2    |
+        |   13   |  Naresh  |  45000 |    3    |
+        |   14   |  Ramana  |  55000 |    4    |
+        |   15   |  Suresh  |  35000 |    5    |
+
+
+4. Write SQL queries demonstrating the following joins:
+
+Inner Join: -
+
+    . Return only matching records from both tables
+    . Example format:
+        SELECT * FROM employees INNER JOIN departments ON employees.dept_id = departments.dept_id;
+
+    - -> SELECT *
+        FROM employees
+        INNER JOIN departments
+        ON employees.dept_id = departments.dept_id;
+
+        | emp_id | emp_name | salary | dept_id | dept_id |   dept_name    |
+        |------- | -------- | ------ | ------- | ------- | -------------  |
+        |   11   |  Bhaskar | 30000  |    1    |    1    |     HR         |
+        |   12   |  Samrat  | 54000  |    2    |    2    |     Engineering|
+        |   13   |  Naresh  | 45000  |    3    |    3    |     Marketing  |
+        |   14   |  Ramana  | 55000  |    4    |    4    |     Sales      |
+        |   15   |  Suresh  | 35000  |    5    |    5    |     Finance    |
+
+
+Left Outer Join
+    . Return all records from left table and matching records from right table
+    - -> SELECT *
+        FROM employees
+        LEFT JOIN departments
+        ON employees.dept_id = departments.dept_id;
+
+        | emp_id | emp_name | salary | dept_id | dept_id |  dept_name  |
+        |------- | ---------| ------ | ------- |-------- | ------------|
+        |   11   |  Bhaskar |  30000 |     1   |    1    |     HR      |
+        |   12   |  Samrat  |  54000 |     2   |    2    | Engineering | 
+        |   13   |  Naresh  |  45000 |     3   |    3    | Marketing   |  
+        |   14   |  Ramana  |  55000 |     4   |    4    | Sales       |  
+        |   15   |  Suresh  |  35000 |     5   |    5    | Finance     |  
+ 
+
+Right Outer Join
+    . Return all records from right table and matching records from left table
+    - -> SELECT *
+        FROM employees
+        RIGHT JOIN departments
+        ON employees.dept_id = departments.dept_id;
+
+        | emp_id | emp_name | salary | dept_id | dept_id |  dept_name  |
+        |------- | -------- | ------ | ------- | ------- | ------------|
+        |    11  | Bhaskar  | 30000  |   1     |    1    |     HR      |
+        |    12  | Samrat   | 54000  |   2     |    2    |  Engineering|
+        |    13  | Naresh   | 45000  |   3     |    3    |  Marketing  |
+        |    14  | Ramana   |  55000 |   4     |    4    |  Sales      |
+        |    15  | Suresh   |  35000 |   5     |    5    |  Finance    |
+
+Full Outer Join
+    . Implement using:
+      LEFT JOIN UNION RIGHT JOIN
+    - -> SELECT *
+        FROM employees
+        LEFT JOIN departments
+        ON employees.dept_id = departments.dept_id
+        UNION
+        SELECT *
+        FROM employees
+        RIGHT JOIN departments
+        ON employees.dept_id = departments.dept_id;
+
+        | emp_id  | emp_name   |  salary  |  dept_id  |  dept_id  |  dept_name    |
+        |-------- | ---------- | -------- | --------- | --------- | ------------  |
+        |   11    |  Bhaskar   |   30000  |     1     | 1         |      HR       |
+        |   12    |  Samrat    |   54000  |     2     | 2         |   Engineering |
+        |   13    |  Naresh    |   45000  |     3     | 3         |   Marketing   |
+        |   14    |  Ramana    |   55000  |     4     | 4         |   Sales       |
+        |   15    |  Suresh    |   35000  |     5     | 5         |   Finance     |
+
+
+Cross Join
+    . Return every possible combination of rows
+    . Verify total rows = rows in left table x rows in right table
+    --> SELECT *
+        FROM employees
+        CROSS JOIN departments;
+
+        | emp_id  |  emp_name  |  salary  |  dept_id  |  dept_id  |  dept_name    |
+        |-------- | ---------- | -------- | --------- | --------- | ------------  |
+        |   11    |  Bhaskar   |   30000  |     1     | 1         |      HR       |
+        |   11    |  Bhaskar   |   30000  |     1     | 2         |   Engineering |
+        |   11    |  Bhaskar   |   30000  |     1     | 3         |   Marketing   |
+        |   11    |  Bhaskar   |   30000  |     1     | 4         |   Sales       |
+        |   11    |  Bhaskar   |   30000  |     1     | 5         |   Finance     |
+        |   12    |  Samrat    |   54000  |     2     | 1         |      HR       |
+        |   12    |  Samrat    |   54000  |     2     | 2         |   Engineering |
+        |   12    |  Samrat    |   54000  |     2     | 3         |   Marketing   |
+        |   12    |  Samrat    |   54000  |     2     | 4         |   Sales       |
+        |   12    |  Samrat    |   54000  |     2     | 5         |   Finance     |
+        |   13    |  Naresh    |   45000  |     3     | 1         |      HR       |
+        |   13    |  Naresh    |   45000  |     3     | 2         |   Engineering |
+        |   13    |  Naresh    |   45000  |     3     | 3         |   Marketing   |
+        |   13    |  Naresh    |   45000  |     3     | 4         |   Sales       |
+        |   13    |  Naresh    |   45000  |     3     | 5         |   Finance     |
+        |   14    |  Ramana    |   55000  |     4     | 1         |      HR       |
+        |   14    |  Ramana    |   55000  |     4     | 2         |   Engineering |
+        |   14    |  Ramana    |   55000  |     4     | 3         |   Marketing   |
+        |   14    |  Ramana    |   55000  |     4     | 4         |   Sales       |
+        |   14    |  Ramana    |   55000  |     4     | 5         |   Finance     |
+        |   15    |  Suresh    |   35000  |     5     | 1         |      HR       |
+        |   15    |  Suresh    |   35000  |     5     | 2         |   Engineering |
+        |   15    |  Suresh    |   35000  |     5     | 3         |   Marketing   |
+        |   15    |  Suresh    |   35000  |     5     | 4         |   Sales       |
+        |   15    |  Suresh    |   35000  |     5     | 5         |   Finance     |
+
+        |   Total rows = 25 (5 employees x 5 departments) |         
+
+
+
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+| | Task 2: Python Data Structures                                                                                  ||
+| |                                                                                                                 ||
+| | Objective: Practice using built-in Data structure and their methods                                             ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+
+🔹 List
+    Create a list with duplicate values
+
+        my_list = [1, 2, 3, 2, 4, 5, 3]
+
+    Demonstrate:
+   > .append() :- Adds an element to the end of the list.
+                example: my_list.append(10) will add the value 10 to the end of my_list.
+                         my_list will become [1, 2, 3, 2, 4, 5, 3, 10]
+           
+   > .extend() :- Adds all elements of an iterable (like another list) to the end of the list.
+                example: my_list.extend([6, 7]) will add the values 6 and 7 to the end of my_list.
+                         my_list will become [1, 2, 3, 2, 4, 5, 3, 10, 6, 7]
+
+   > .insert() :- Inserts an element at a specified position in the list.
+                example: my_list.insert(2, 99) will insert the value 99 at index 2 of my_list.
+                         my_list will become [1, 2, 99, 3, 2, 4, 5, 3, 10, 6, 7]    
+
+   > .remove() :- Removes the first occurrence of a specified value from the list.
+                example: my_list.remove(2) will remove the first occurrence of the value 2 from my_list.
+                         my_list will become [1, 99, 3, 2, 4, 5, 3, 10, 6, 7]
+
+   > .pop() (with and without index) :- Removes and returns an element from the list. If an index is specified, it removes the element at that index; otherwise, it removes the last element.
+                example: my_list.pop(3) will remove and return the element at index 3 (which is 2) from my_list.
+                         my_list will become [1, 99, 3, 4, 5, 3, 10, 6, 7]
+                without index: my_list.pop() will remove and return the last element (which is 7) from my_list.
+                         my_list will become [1, 99, 3, 4, 5, 3, 10, 6] 
+
+   > .clear() :- Removes all elements from the list, resulting in an empty list.
+                example: my_list.clear() will remove all elements from my_list, making it []. 
+                        
+   > .sort() (ascending & descending):- Sorts the elements of the list in ascending order by default. If you want to sort in descending order, you can use the reverse=True parameter. 
+                example: my_list.sort() will sort the elements of my_list in ascending order.
+                         my_list will become [1, 3, 3, 4, 5, 6, 10, 99]
+                descending: my_list.sort(reverse=True) will sort the elements of my_list in descending order.
+                         my_list will become [99, 10, 6, 5, 4, 3, 3, 1]
+
+   > .reverse() :- Reverses the order of the elements in the list.
+                example: my_list.reverse() will reverse the order of the elements in my_list.
+                            my_list will become [1, 3, 3, 4, 5, 6, 10, 99] (if it was previously sorted in ascending order)
+
+   > .index() :- Returns the index of the first occurrence of a specified value in the list.
+                example: my_list.index(3) will return the index of the first occurrence of the value 3 in my_list, which is 1 (if the list is [1, 3, 3, 4, 5, 6, 10, 99]).
+
+   > .count() :- Returns the number of occurrences of a specified value in the list.
+                example: my_list.count(3) will return the number of occurrences of the value 3 in my_list, which is 2 (if the list is [1, 3, 3, 4, 5, 6, 10, 99]).  
+
+
+Mention properties:
+    > Ordered :- The elements in a list maintain the order in which they were added. You can access elements by their index, and the order of elements is preserved.    
+                 example: my_list[0] will return the first element of the list, which is 1 (if the list is [1, 3, 3, 4, 5, 6, 10, 99]).
+
+    > Mutable :- Lists can be modified after they are created. You can add, remove, or change elements in a list. 
+                    example: my_list.append(10) will add the value 10 to the end of my_list, modifying the original list.
+
+    > Allows duplicates :- Lists can contain duplicate values. You can have multiple occurrences of the same value in a list.
+                    example: my_list = [1, 2, 3, 2, 4, 5, 3] contains duplicate values (2 and 3).
+
+
+🔹 Tuple
+> Create a tuple with duplicate values :
+    my_tuple = (1, 2, 3, 2, 4, 5, 3)
+
+> Demonstrate:
+   > .index():- Returns the index of the first occurrence of a specified value in the tuple.
+                example: my_tuple.index(2) will return the index of the first occurrence of the value 2 in my_tuple, which is 1.
+
+
+   > .count():- Returns the number of occurrences of a specified value in the tuple.
+                example: my_tuple.count(2) will return the number of occurrences of the value 2 in my_tuple, which is 2.    
+
+Show:
+    > Packing → t = 1,2,3,4 
+        my_tuple = (1, 2, 3, 4) is also a way of packing values into a tuple.
+
+    > Unpacking → a,b,c,d = t
+        a, b, c, d = my_tuple will unpack the values from my_tuple into the variables a, b, c, and d. 
+        After this operation, a will be 1, b will be 2, c will be 3, and d will be 4 (if my_tuple is (1, 2, 3, 4)).
+
+Mention properties:
+    > Ordered : The elements in a tuple maintain the order in which they were defined. You can access elements by their index, and the order of elements is preserved.
+                example: my_tuple[0] will return the first element of the tuple, which is 1 (if the tuple is (1, 2, 3, 2, 4, 5, 3)).
+
+    > Immutable : Tuples cannot be modified after they are created. You cannot add, remove, or change elements in a tuple.
+                example: my_tuple[0] = 10 will raise a TypeError because tuples do not support item assignment.
+
+    > Allows duplicates : Tuples can contain duplicate values. You can have multiple occurrences of the same value in a tuple.
+                example: my_tuple = (1, 2, 3, 2, 4, 5, 3) contains duplicate values (2 and 3).
+
+    > Faster than list : Tuples are generally faster than lists because they are immutable and have a smaller memory footprint. This makes them more efficient for certain operations, especially when you need to store a fixed collection of items that won't change. 
+                example: If you have a collection of values that you know will not change, using a tuple can be more efficient than using a list. For instance, if you have a set of constant values like (1, 2, 3), using a tuple can be more efficient than using a list [1, 2, 3] because tuples are optimized for immutability and can be stored in a more compact way in memory.  
+
+
+
+🔹 Set
+Create a set with duplicate values (observe output)
+
+my_set = {1, 2, 3, 2, 4, 5, 3}  
+ 
+Demonstrate:
+    > .add() :- Adds an element to the set. If the element already exists, it will not be added again (since sets do not allow duplicates).
+                example: my_set.add(6) will add the value 6 to my_set, resulting in {1, 2, 3, 4, 5, 6}.
+                         my_set.add(2) will not change the set since 2 is already present, so my_set will remain {1, 2, 3, 4, 5, 6}.
+
+    > .remove() :- Removes a specified element from the set. If the element is not present, it raises a KeyError.
+                example: my_set.remove(3) will remove the value 3 from my_set, resulting in {1, 2, 4, 5, 6}.
+                         my_set.remove(10) will raise a KeyError since 10 is not in the set.
+
+    > .clear() :- Removes all elements from the set, resulting in an empty set.
+                example: my_set.clear() will remove all elements from my_set, making it set().
+
+    > .union() :- Returns a new set that is the union of two sets, containing all unique elements from both sets.
+                example: my_set.union({6, 7, 8}) will return a new set {1, 2, 3, 4, 5, 6, 7, 8}.
+
+    > .intersection() :- Returns a new set that is the intersection of two sets, containing only the elements that are present in both sets.
+                example: my_set.intersection({2, 3, 6}) will return a new set {2, 3}.
+
+    > .difference() :- Returns a new set that contains the elements that are present in the first set but not in the second set.
+                example: my_set.difference({2, 3, 6}) will return a new set {1, 4, 5}.
+
+Mention properties:
+    > Unordered :- The elements in a set do not maintain any specific order. When you print a set, the order of the elements may appear random and can change each time you run the program.
+                example: my_set = {1, 2, 3, 4, 5, 6} may be printed as {3, 1, 4, 2, 6, 5} or in any other order when you print it.
+
+    > Not indexed :- Sets do not support indexing or slicing like lists or tuples. You cannot access elements in a set using an index.
+                example: my_set[0] will raise a TypeError because sets do not support indexing.
+
+    > No duplicates : Sets do not allow duplicate values. If you try to add a duplicate value to a set, it will simply ignore the duplicate and keep only one instance of that value.
+                example: my_set = {1, 2, 3, 2, 4, 5, 3} will result in {1, 2, 3, 4, 5} because the duplicate values (2 and 3) are not allowed in a set.
+
+    > Mutable :- Sets can be modified after they are created. You can add or remove elements from a set, but you cannot change the elements themselves (since they must be immutable).
+                example: my_set.add(6) will add the value 6 to my_set, modifying the original set. However, you cannot change an existing element in the set, such as trying to change 1 to 10, because sets do not support item assignment.    
+
+
+
+
+
+🔹 Dictionary
+Create a dictionary with at least 3 key-value pairs
+
+my_dict = {
+    'name': 'Alice',
+    'age': 30,
+    'city': 'New York'
+}
+
+Demonstrate:
+    > .keys() :- Returns a view object that displays a list of all the keys in the dictionary.
+                example: my_dict.keys() will return dict_keys(['name', 'age', 'city']).
+
+    > .values() :- Returns a view object that displays a list of all the values in the dictionary.
+                example: my_dict.values() will return dict_values(['Alice', 30, 'New York']).
+
+    > .pop(key) :- Removes the specified key and returns the corresponding value. If the key is not found, it raises a KeyError.
+                example: my_dict.pop('age') will remove the key 'age' from my_dict and return its value, which is 30. After this operation, my_dict will become {'name': 'Alice', 'city': 'New York'}.
+
+Mention properties:
+    > Key-value pair collection :- A dictionary is a collection of key-value pairs, where each key is unique and maps to a specific value. You can access values in a dictionary using their corresponding keys.
+                example: my_dict['name'] will return 'Alice', which is the value associated with the key 'name' in my_dict.
+
+    > Keys must be unique :- Each key in a dictionary must be unique. If you try to add a key that already exists, it will overwrite the existing value associated with that key.
+                example: my_dict['name'] = 'Bob' will change the value associated with the key 'name' from 'Alice' to 'Bob', resulting in my_dict being {'name': 'Bob', 'age': 30, 'city': 'New York'}. 
+
+    > Values can be duplicated :- While keys must be unique, values in a dictionary can be duplicated. Multiple keys can have the same value.
+                example: my_dict = {'name': 'Alice', 'age': 30, 'city': 'New York', 'nickname': 'Alice'} allows the value 'Alice' to be associated with both the key 'name' and the key 'nickname'. 
+
+    > Mutable :- Dictionaries can be modified after they are created. You can add, remove, or change key-value pairs in a dictionary.
+                example: my_dict['country'] = 'USA' will add a new key-value pair to my_dict, resulting in {'name': 'Alice', 'age': 30, 'city': 'New York', 'country': 'USA'}. You can also change the value of an existing key, such as my_dict['age'] = 31, which will update the value associated with the key 'age' to 31.  
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,289 @@
+Name: Arun C G
+Designation: Devops Engineer
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 1: SQL – ALTER Commands                                                                                    ||
+||                                                                                                                 ||
+|| Objective: Practice modifying the structure of an existing table using ALTER commands.                          ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+1. Create a database named company_db.
+--> CREATE DATABASE company_db;
+
+2. Create a table named employees with the following columns:
+
+# emp_id > INT (PRIMARY KEY)
+
+# emp_name > VARCHAR(50)
+
+# salary > FLOAT
+
+--> 
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary FLOAT
+);
+
+Incert 6 records with different values
+--> INSERT INTO employees (emp_id, emp_name, salary) VALUES
+(1, 'Yash', 60000),
+(2, 'Sudeep', 70000),
+(3, 'Charan', 80000),
+(4, 'Surya', 50000),
+(5, 'Karthi', 90000),
+(6, 'Farhan', 30000);
+
+
+3. Perform the following ALTER operations:
+
+# Add a new column department VARCHAR(30)#
+select * from employees;
+
+| emp_id | emp_name | salary |
+|--------|----------|--------|
+|      1 | Yash     | 60000  |
+|      2 | Sudeep   | 70000  |
+|      3 | Charan   | 80000  |
+|      4 | Surya    | 50000  |
+|      5 | Karthi   | 90000  |
+|      6 | Farhan   | 30000  |
+
+
+ALTER TABLE employees 
+ADD department VARCHAR(30);
+UPDATE employees
+SET department = 'HR'
+WHERE emp_id = 1;
+
+UPDATE employees
+SET department = 'Finance'
+WHERE emp_id = 2;
+
+UPDATE employees
+SET department = 'IT'
+WHERE emp_id IN (3, 4);
+
+UPDATE employees
+SET department = 'Operations'
+WHERE emp_id = 5;
+
+UPDATE employees
+SET department = 'Support'
+WHERE emp_id = 6;
+select emp_id, emp_name, salary, department from employees;
+
+| emp_id | emp_name | salary | department |
+|--------|----------|--------|------------|
+|      1 | Yash     | 60000  | HR         |
+|      2 | Sudeep   | 70000  | Finance    |
+|      3 | Charan   | 80000  | IT         |
+|      4 | Surya    | 50000  | IT         |
+|      5 | Karthi   | 90000  | Finance    |
+|      6 | Farhan   | 30000  | Support    |
+
+
+# Modify the salary column datatype#
+ALTER TABLE employees 
+MODIFY salary DECIMAL(10, 2);
+SELECT emp_id, emp_name, salary, department from employees;
+
+| emp_id | emp_name |   salary  | department |
+|--------|----------|-----------|------------|
+|      1 | Yash     | 60000.00  | HR         |
+|      2 | Sudeep   | 70000.00  | Finance    |
+|      3 | Charan   | 80000.00  | IT         |
+|      4 | Surya    | 50000.00  | IT         |
+|      5 | Karthi   | 90000.00  | Finance    |
+|      6 | Farhan   | 30000.00  | Support    |
+
+# Rename column emp_name > employee_name#
+ALTER TABLE employees
+CHANGE emp_name employee_name VARCHAR(50);
+SELECT emp_id, employee_name, salary, department from employees;
+
+| emp_id | employee_name |   salary  | department |
+|--------|---------------|-----------|------------|
+|      1 | Yash          | 60000.00  | HR         |
+|      2 | Sudeep        | 70000.00  | Finance    |
+|      3 | Charan        | 80000.00  | IT         |
+|      4 | Surya         | 50000.00  | IT         |
+|      5 | Karthi        | 90000.00  | Finance    |
+|      6 | Farhan        | 30000.00  | Support    |
+
+# Drop the column department#
+ALTER TABLE employees 
+DROP COLUMN department;
+SELECT emp_id, employee_name, salary from employees;
+
+| emp_id | employee_name |   salary  |
+|--------|---------------|-----------|
+|      1 | Yash          | 60000.00  |
+|      2 | Sudeep        | 70000.00  |
+|      3 | Charan        | 80000.00  |
+|      4 | Surya         | 50000.00  |
+|      5 | Karthi        | 90000.00  |
+|      6 | Farhan        | 30000.00  |
+
+# Rename the table employees > staff
+ALTER TABLE employees 
+RENAME TO staff;
+
+4. Write queries to:
+
+# Drop the table staff
+# Drop the database company_db
+
+-->
+DROP TABLE staff;
+
+DROP DATABASE company_db;
+
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 2:  Pyhton - error handling                                                                                ||
+||                                                                                                                 ||
+|| Objective: Understand different types of errors and handle exceptions in Python.                                ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+1. Write a Python program that divides two numbers and handles:
+
+# ZeroDivisionError
+-->
+
+try:
+    num1 = int(input("Enter the first number: "))
+    num2 = int(input("Enter the second number: "))
+    result = num1 / num2
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Division by zero is not allowed.")    # ZeroDivisionError
+
+    output:
+    Enter the first number: 10
+    Enter the second number: 0
+    Error: Division by zero is not allowed.
+
+# ValueError
+--> 
+
+try:
+    num1 = int(input("Enter the first number: "))
+    num2 = int(input("Enter the second number: "))
+    result = num1 / num2
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Division by zero is not allowed.")
+except ValueError:
+    print("Error: Invalid input. Please enter valid numbers.")    # ValueError
+
+    output:
+    Enter the first number: 10
+    Enter the second number: a
+    Error: Invalid input. Please enter valid numbers.
+
+
+2. Write a program demonstrating the use of:
+
+# try
+-->
+
+try:
+    num = int(input("Enter a number: "))
+    result = 10 / num
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Division by zero is not allowed.")    # ZeroDivisionError
+except ValueError:
+    print("Error: Invalid input. Please enter valid numbers.")    # ValueError
+
+    output:
+    Enter a number: 0
+    Error: Division by zero is not allowed. 
+
+    Enter a number: a
+    Error: Invalid input. Please enter valid numbers.
+    
+# except
+-->
+
+try:
+    num = int(input("Enter a number: "))
+    result = 10 / num
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Division by zero is not allowed.")
+except ValueError:
+    print("Error: Invalid input. Please enter valid numbers.")
+
+    output:
+    Enter a number: a
+    Error: Invalid input. Please enter valid numbers.
+
+    Enter a number: 0
+    Error: Division by zero is not allowed.
+
+# finally
+-->
+
+try:
+    num = int(input("Enter a number: "))
+    result = 10 / num
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Division by zero is not allowed.")
+except ValueError:
+    print("Error: Invalid input. Please enter valid numbers.")
+finally:
+    print("Execution completed.")
+
+    output:
+    Enter a number: 0
+    Error: Division by zero is not allowed.
+    Execution completed.
+
+    Enter a number: a
+    Error: Invalid input. Please enter valid numbers.
+    Execution completed.
+
+Ensure messages are printed to show the execution of each block.
+
+== == == == == == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 3: Python – File Handling                                                                                  ||
+||                                                                                                                 ||
+|| Objective: Practice basic file operations in Python.                                                            ||
+== == == == == == == == == == = == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+1. Create a file named data.txt and write some text into it.
+--> 
+file = open("data.txt", "w")
+file.write("Hello, world!")
+file.close()
+
+2. Append additional content to the same file.
+--> 
+file = open("data.txt", "a")
+file.write("Additional content.")
+file.close()
+
+3. Read the entire file content using . read ().
+--> 
+file = open("data.txt", "r")
+content = file.read()
+print(content)
+file.close()
+
+4. Read the file line by line using .readline() or .readlines().
+--> 
+file = open("data.txt", "r")
+line = file.readline()
+print(line)
+file.close()
+
+5. Close the file after completing the operations.
+--> 
+file = open("data.txt", "r")
+content = file.read()
+print(content)
+file.close()
+

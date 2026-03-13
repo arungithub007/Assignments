@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Task 2&colon; Python Fundamentals&period;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-dark">
+            <blockquote>
+<p>Name = Arun C G</p>
+<p>Designation = Devops</p>
+</blockquote>
+<hr>
+<h1 id="task-1-database--mysql-basics">Task 1: Database &amp; MySQL Basics</h1>
+<hr>
+<h2 id="objective-understand-database-concepts-datatypes-keys-and-basic-sql-queries">Objective: Understand database concepts, datatypes, keys, and basic SQL queries.</h2>
+<ol>
+<li>
+<p>Write short notes on:</p>
+<pre><code>Database:-A database is an organized collection of data that is stored and accessed electronically. It allows for efficient storage, retrieval, and management of data. Databases can be classified into various types based on their structure and usage, such as relational databases (RDBMS) and non-relational databases (NoSQL).
+
+
+
+ RDBMS :-Relational Database Management System (RDBMS) is a type of database management system that organizes data into tables with rows and columns. It uses Structured Query Language (SQL) for managing and manipulating the data. RDBMS ensures data integrity and supports relationships between tables, making it suitable for complex applications.
+
+
+
+ DBMS (NoSQL) :-NoSQL (Not Only SQL) is a type of database management system that does not use the traditional tabular structure of relational databases. Instead, NoSQL databases can store data in various formats such as key-value pairs, documents, graphs, or wide-column stores. They are designed to handle large volumes of unstructured or semi-structured data and provide high scalability and flexibility.
+
+
+
+ MySQL :-MySQL is an open-source relational database management system (RDBMS) that uses SQL for managing and manipulating data. It is widely used for web applications and supports various platforms. MySQL offers features such as data security, scalability, and high performance, making it a popular choice for developers and businesses.
+</code></pre>
+<p>SQL syntax rules (case-insensitive, semicolon usage):-SQL syntax rules include the following:</p>
+<pre><code>   1. SQL is case-insensitive, meaning that keywords can be written in uppercase, lowercase,or a combination of both (e.g., SELECT, select, SeLeCt).
+   2. Each SQL statement should end with a semicolon (;) to indicate the end of the statement, especially when executing multiple statements in a batch. However, in some environments, the semicolon may be optional for single statements.
+   3. SQL statements should be written in a specific order, such as SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, etc., depending on the operation being performed. 
+   4. String literals should be enclosed in single quotes (' ') or double quotes (&quot; &quot;) depending on the database system being used.
+   5. Identifiers (such as table names and column names) should follow the naming conventions of the database system, and may need to be enclosed in backticks (` `) or double quotes (&quot; &quot;) if they contain special characters or reserved keywords.
+   6. Comments can be added to SQL statements using -- for single-line comments or /* */ for multi-line comments.
+   7. Proper indentation and formatting can improve the readability of SQL statements, although it is not required by the syntax rules.
+   8. SQL statements should be written in a way that they can be easily understood and maintained by other developers or database administrators.
+</code></pre>
+</li>
+<li>
+<p>Create a database named training_db.</p>
+<p>To create a database named training_db, you can use the following SQL statement:</p>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> DATABASE training_db;
+</code></pre>
+</li>
+<li>
+<p>Create a table named animals with suitable columns using the following datatypes:</p>
+<p>Numeric (INT / FLOAT)</p>
+<p>String (CHAR / VARCHAR / TEXT)</p>
+<p>Boolean</p>
+<p>DATE or DATETIME</p>
+</li>
+<li>
+<p>Apply the following:</p>
+<p>   Primary Key</p>
+<p>   Proper datatypes for each column</p>
+</li>
+<li>
+<p>Perform CRUD operations:</p>
+<p>   INSERT at least 5 records</p>
+<p>   SELECT all records</p>
+<p>   UPDATE one record using WHERE clause</p>
+<p>   DELETE one record using WHERE clause</p>
+</li>
+<li>
+<p>Write examples using comparison operators in WHERE clause.</p>
+<p>       Note: Ensure all queries end with ; and follow proper syntax.</p>
+</li>
+</ol>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> DATABASE training_db;
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> animals;
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> animals (
+id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY</span> KEY,
+name <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>,
+species <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>,
+age <span class="hljs-type">INT</span>,
+weight <span class="hljs-type">FLOAT</span>,
+is_endangered <span class="hljs-type">BOOLEAN</span>,
+date_added <span class="hljs-type">DATE</span>
+);
+
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> animals (name, species, age, weight, is_endangered, date_added) <span class="hljs-keyword">VALUES</span>
+
+(<span class="hljs-string">&#x27;Lion&#x27;</span>, <span class="hljs-string">&#x27;Panthera leo&#x27;</span>, <span class="hljs-number">5</span>, <span class="hljs-number">190.5</span>, <span class="hljs-literal">TRUE</span>, <span class="hljs-string">&#x27;2025-01-15&#x27;</span>),
+
+(<span class="hljs-string">&#x27;Elephant&#x27;</span>, <span class="hljs-string">&#x27;Loxodonta africana&#x27;</span>, <span class="hljs-number">10</span>, <span class="hljs-number">6000.0</span>, <span class="hljs-literal">TRUE</span>, <span class="hljs-string">&#x27;2025-02-20&#x27;</span>),
+
+(<span class="hljs-string">&#x27;Giraffe&#x27;</span>, <span class="hljs-string">&#x27;Giraffa camelopardalis&#x27;</span>, <span class="hljs-number">7</span>, <span class="hljs-number">800.0</span>, <span class="hljs-literal">FALSE</span>, <span class="hljs-string">&#x27;2025-03-10&#x27;</span>),
+
+(<span class="hljs-string">&#x27;Zebra&#x27;</span>, <span class="hljs-string">&#x27;Equus zebra&#x27;</span>, <span class="hljs-number">4</span>, <span class="hljs-number">350.0</span>, <span class="hljs-literal">FALSE</span>, <span class="hljs-string">&#x27;2025-04-05&#x27;</span>),
+
+(<span class="hljs-string">&#x27;Tiger&#x27;</span>, <span class="hljs-string">&#x27;Panthera tigris&#x27;</span>, <span class="hljs-number">3</span>, <span class="hljs-number">220.0</span>, <span class="hljs-literal">TRUE</span>, <span class="hljs-string">&#x27;2025-05-12&#x27;</span>);
+</code></pre>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">FROM</span> animals;
+
+<span class="hljs-keyword">UPDATE</span> animals <span class="hljs-keyword">SET</span> age <span class="hljs-operator">=</span> <span class="hljs-number">6</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>species</th>
+<th>age</th>
+<th>weight</th>
+<th>is_endangered</th>
+<th>date_added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lion</td>
+<td>Panthera leo</td>
+<td>6</td>
+<td>190.5</td>
+<td>1</td>
+<td>2025-01-15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Elephant</td>
+<td>Loxodonta africana</td>
+<td>10</td>
+<td>6000</td>
+<td>1</td>
+<td>2025-02-20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Giraffe</td>
+<td>Giraffa camelopardalis</td>
+<td>7</td>
+<td>800</td>
+<td>0</td>
+<td>2025-03-10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Zebra</td>
+<td>Equus zebra</td>
+<td>4</td>
+<td>350</td>
+<td>0</td>
+<td>2025-04-05</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tiger</td>
+<td>Panthera tigris</td>
+<td>3</td>
+<td>220</td>
+<td>1</td>
+<td>2025-05-12</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql"><span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> animals <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">4</span>;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>species</th>
+<th>age</th>
+<th>weight</th>
+<th>is_endangered</th>
+<th>date_added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lion</td>
+<td>Panthera leo</td>
+<td>5</td>
+<td>190.5</td>
+<td>1</td>
+<td>2025-01-15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Elephant</td>
+<td>Loxodonta africana</td>
+<td>10</td>
+<td>6000</td>
+<td>1</td>
+<td>2025-02-20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Giraffe</td>
+<td>Giraffa camelopardalis</td>
+<td>7</td>
+<td>800</td>
+<td>0</td>
+<td>2025-03-10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tiger</td>
+<td>Panthera tigris</td>
+<td>3</td>
+<td>220</td>
+<td>1</td>
+<td>2025-05-12</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">FROM</span> animals <span class="hljs-keyword">WHERE</span> age <span class="hljs-operator">&gt;</span> <span class="hljs-number">5</span>;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>species</th>
+<th>age</th>
+<th>weight</th>
+<th>is_endangered</th>
+<th>date_added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Elephant</td>
+<td>Loxodonta africana</td>
+<td>10</td>
+<td>6000</td>
+<td>1</td>
+<td>2025-02-20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Giraffe</td>
+<td>Giraffa camelopardalis</td>
+<td>7</td>
+<td>800</td>
+<td>0</td>
+<td>2025-03-10</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">FROM</span> animals <span class="hljs-keyword">WHERE</span> is_endangered <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>species</th>
+<th>age</th>
+<th>weight</th>
+<th>is_endangered</th>
+<th>date_added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lion</td>
+<td>Panthera leo</td>
+<td>5</td>
+<td>190.5</td>
+<td>1</td>
+<td>2025-01-15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Elephant</td>
+<td>Loxodonta africana</td>
+<td>10</td>
+<td>6000</td>
+<td>1</td>
+<td>2025-02-20</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tiger</td>
+<td>Panthera tigris</td>
+<td>3</td>
+<td>220</td>
+<td>1</td>
+<td>2025-05-12</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">FROM</span> animals <span class="hljs-keyword">WHERE</span> weight <span class="hljs-operator">&lt;</span> <span class="hljs-number">1000.0</span>;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>species</th>
+<th>age</th>
+<th>weight</th>
+<th>is_endangered</th>
+<th>date_added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lion</td>
+<td>Panthera leo</td>
+<td>5</td>
+<td>190.5</td>
+<td>1</td>
+<td>2025-01-15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Giraffe</td>
+<td>Giraffa camelopardalis</td>
+<td>7</td>
+<td>800</td>
+<td>0</td>
+<td>2025-03-10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Zebra</td>
+<td>Equus zebra</td>
+<td>4</td>
+<td>350</td>
+<td>0</td>
+<td>2025-04-05</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tiger</td>
+<td>Panthera tigris</td>
+<td>3</td>
+<td>220</td>
+<td>1</td>
+<td>2025-05-12</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<hr>
+<h1 id="task-2-python-fundamentals">Task 2: Python Fundamentals.</h1>
+<h2 id="objective-practice-python-syntax-variables-datatypes-operators-and-execution">Objective: Practice Python syntax, variables, datatypes, operators, and execution.</h2>
+<ol>
+<li>
+<p>Write a Python program to demonstrate:</p>
+<p>Printing output using print()</p>
+<p>Single-line and multi-line comments</p>
+<p>Variable declaration and naming rules</p>
+</li>
+</ol>
+<p># Printing output using print()</p>
+<pre><code class="language-python"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Hello, World!&quot;</span>)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;This is a demonstration of Python fundamentals.&quot;</span>)
+</code></pre>
+<pre><code class="language-python"><span class="hljs-comment"># Single-line comment</span>
+
+<span class="hljs-comment"># This is a single-line comment in Python.</span>
+
+<span class="hljs-comment"># Multi-line comment</span>
+
+<span class="hljs-string">&quot;&quot;&quot;
+
+This is a multi-line comment in Python.
+
+It can span multiple lines and is often used for documentation or explanations.
+
+&quot;&quot;&quot;</span>
+
+<span class="hljs-comment"># Variable declaration and naming rules</span>
+
+<span class="hljs-comment"># Variable names must start with a letter or an underscore, followed by letters, digits, or underscores.</span>
+
+my_variable = <span class="hljs-number">10</span>
+
+another_variable = <span class="hljs-string">&quot;Python&quot;</span>
+
+<span class="hljs-comment"># Variable names are case-sensitive</span>
+
+My_Variable = <span class="hljs-number">20</span>  <span class="hljs-comment"># This is a different variable from my_variable</span>
+
+<span class="hljs-built_in">print</span>(my_variable)  <span class="hljs-comment"># Output: 10</span>
+
+<span class="hljs-built_in">print</span>(another_variable)  <span class="hljs-comment"># Output: Python</span>
+
+<span class="hljs-built_in">print</span>(My_Variable)  <span class="hljs-comment"># Output: 20   </span>
+</code></pre>
+<ol start="2">
+<li>
+<p>Write programs using the following data types:</p>
+<p>int</p>
+<p>float</p>
+<p>string (including string concatenation)</p>
+<p>boolean</p>
+</li>
+</ol>
+<pre><code class="language-python"><span class="hljs-comment"># Using int data type</span>
+
+age = <span class="hljs-number">25</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Age:&quot;</span>, age)
+
+<span class="hljs-comment"># Using float data type</span>
+
+height = <span class="hljs-number">5.9</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Height:&quot;</span>, height)
+
+<span class="hljs-comment"># Using string data type and string concatenation</span>
+
+first_name = <span class="hljs-string">&quot;John&quot;</span>
+
+last_name = <span class="hljs-string">&quot;Doe&quot;</span>
+
+full_name = first_name + <span class="hljs-string">&quot; &quot;</span> + last_name
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Full Name:&quot;</span>, full_name)
+
+<span class="hljs-comment"># Using boolean data type</span>
+
+is_student = <span class="hljs-literal">True</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Is Student:&quot;</span>, is_student)
+</code></pre>
+<ol start="3">
+<li>Demonstrate type casting:</li>
+</ol>
+<p>    int()
+    float()
+    str()
+    bool()</p>
+<pre><code class="language-python"><span class="hljs-comment"># Demonstrating type casting</span>
+
+<span class="hljs-comment"># int() - converts a value to an integer</span>
+
+value = <span class="hljs-string">&quot;123&quot;</span>
+
+converted_int = <span class="hljs-built_in">int</span>(value)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Converted to int:&quot;</span>, converted_int)
+
+
+
+<span class="hljs-comment"># float() - converts a value to a float</span>
+
+value = <span class="hljs-string">&quot;45.67&quot;</span>
+
+converted_float = <span class="hljs-built_in">float</span>(value)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Converted to float:&quot;</span>, converted_float)
+
+
+
+<span class="hljs-comment"># str() - converts a value to a string</span>
+
+value = <span class="hljs-number">123</span>
+
+converted_str = <span class="hljs-built_in">str</span>(value)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Converted to string:&quot;</span>, converted_str)
+
+
+
+<span class="hljs-comment"># bool() - converts a value to a boolean</span>
+
+value = <span class="hljs-number">0</span>
+
+converted_bool = <span class="hljs-built_in">bool</span>(value)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Converted to boolean:&quot;</span>, converted_bool)
+</code></pre>
+<ol start="4">
+<li>
+<p>Write examples for:</p>
+<pre><code> Arithmetic operators
+
+ Comparison operators
+
+ Logical operators
+
+ Assignment operators
+ 
+ Bitwise operators (include explanation for ~n = -(n+1))  
+</code></pre>
+</li>
+</ol>
+<pre><code class="language-python"><span class="hljs-comment"># Arithmetic operators</span>
+
+a = <span class="hljs-number">10</span>
+
+b = <span class="hljs-number">5</span>
+
+
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Addition:&quot;</span>, a + b)  <span class="hljs-comment"># Output: 15</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Subtraction:&quot;</span>, a - b)  <span class="hljs-comment"># Output: 5</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Multiplication:&quot;</span>, a * b)  <span class="hljs-comment"># Output: 50</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Division:&quot;</span>, a / b)  <span class="hljs-comment"># Output: 2.0</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Modulus:&quot;</span>, a % b)  <span class="hljs-comment"># Output: 0</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Exponentiation:&quot;</span>, a ** b)  <span class="hljs-comment"># Output: 100000</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Floor Division:&quot;</span>, a // b)  <span class="hljs-comment"># Output: 2</span>
+
+
+
+<span class="hljs-comment"># Comparison operators</span>
+
+x = <span class="hljs-number">10</span>
+
+y = <span class="hljs-number">20</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Equal to:&quot;</span>, x == y)  <span class="hljs-comment"># Output: False</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Not equal to:&quot;</span>, x != y)  <span class="hljs-comment"># Output: True</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Greater than:&quot;</span>, x &gt; y)  <span class="hljs-comment"># Output: False</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Less than:&quot;</span>, x &lt; y)  <span class="hljs-comment"># Output: True</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Greater than or equal to:&quot;</span>, x &gt;= y)  <span class="hljs-comment"># Output: False</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Less than or equal to:&quot;</span>, x &lt;= y)  <span class="hljs-comment"># Output: True</span>
+
+
+
+<span class="hljs-comment"># Logical operators</span>
+
+p = <span class="hljs-literal">True</span>
+
+q = <span class="hljs-literal">False</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Logical AND:&quot;</span>, p <span class="hljs-keyword">and</span> q)  <span class="hljs-comment"># Output: False</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Logical OR:&quot;</span>, p <span class="hljs-keyword">or</span> q)  <span class="hljs-comment"># Output: True</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Logical NOT:&quot;</span>, <span class="hljs-keyword">not</span> p)  <span class="hljs-comment"># Output: False</span>
+
+
+
+<span class="hljs-comment"># Assignment operators</span>
+
+a = <span class="hljs-number">10</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Initial value of a:&quot;</span>, a)     <span class="hljs-comment"># output: 10</span>
+a += <span class="hljs-number">5</span>  <span class="hljs-comment"># Equivalent to a = a + 5</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After += 5:&quot;</span>, a)             <span class="hljs-comment"># output: 15</span>
+a -= <span class="hljs-number">3</span>  <span class="hljs-comment"># Equivalent to a = a - 3</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After -= 3:&quot;</span>, a)             <span class="hljs-comment"># output: 12</span>
+a *= <span class="hljs-number">2</span>  <span class="hljs-comment"># Equivalent to a = a * 2</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After *= 2:&quot;</span>, a)             <span class="hljs-comment"># output: 24</span>
+a /= <span class="hljs-number">4</span>  <span class="hljs-comment"># Equivalent to a = a / 4</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After /= 4:&quot;</span>, a)             <span class="hljs-comment"># output: 6.0</span>
+a //= <span class="hljs-number">2</span> <span class="hljs-comment"># Equivalent to a = a // 2</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After //= 2:&quot;</span>, a)            <span class="hljs-comment"># output: 3.0</span>
+a **= <span class="hljs-number">3</span> <span class="hljs-comment"># Equivalent to a = a ** 3</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After **= 3:&quot;</span>, a)            <span class="hljs-comment"># output: 27.0</span>
+a %= <span class="hljs-number">5</span>  <span class="hljs-comment"># Equivalent to a = a % 5</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;After %= 5:&quot;</span>, a)             <span class="hljs-comment"># output: 2.0</span>
+
+
+<span class="hljs-comment"># Bitwise operators</span>
+
+m = <span class="hljs-number">5</span>  <span class="hljs-comment"># In binary: 0101</span>
+
+n = <span class="hljs-number">3</span>  <span class="hljs-comment"># In binary: 0011</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Bitwise AND:&quot;</span>, m &amp; n)  <span class="hljs-comment"># Output: 1 (In binary: 0001)</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Bitwise OR:&quot;</span>, m | n)  <span class="hljs-comment"># Output: 7 (In binary: 0111)</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Bitwise XOR:&quot;</span>, m ^ n)  <span class="hljs-comment"># Output: 6 (In binary: 0110)</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Bitwise NOT of m:&quot;</span>, ~m)  <span class="hljs-comment"># Output: -6 (In binary: 1010, which is -(5+1))</span>
+</code></pre>
+<h1 id="the-final-output--">The final output:--</h1>
+<pre><code>PS D:\Stackly Training&gt; python -u &quot;d:\Stackly Training\Python\tempCodeRunnerFile.py&quot;
+
+Hello, World!
+This is a demonstration of Python fundamentals.
+10
+Python
+20
+Age: 25
+Height: 5.9
+Full Name: John Doe
+Is Student: True
+Converted to int: 123
+Converted to float: 45.67
+Converted to string: 123
+Converted to boolean: False
+Addition: 15
+Subtraction: 5
+Multiplication: 50
+Division: 2.0
+Modulus: 0
+Exponentiation: 100000
+Floor Division: 2
+Equal to: False
+Not equal to: True
+Greater than: False
+Less than: True
+Greater than or equal to: False
+Less than or equal to: True
+Logical AND: False
+Logical OR: True
+Logical NOT: False
+Initial value of a: 10
+After += 5: 15
+After -= 3: 12
+After *= 2: 24
+After /= 4: 6.0
+After //= 2: 3.0
+After **= 3: 27.0
+After %= 5: 2.0
+Bitwise AND: 1
+Bitwise OR: 7
+Bitwise XOR: 6
+</code></pre>
+
+            
+            
+        </body>
+        </html>

@@ -1,0 +1,247 @@
+Name - -> Arun C G
+Designation - -> Devops Engineer
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 1: SQL – Functions                                                                                                                                                                              ||
+||                                                                                                                                                                                                      ||
+|| Objective: Practice using built-in SQL functions for numeric, string, and date operations.                                                                                                           ||
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == =
+1. Create a database named functions_db.
+CREATE DATABASE functions_db;
+
+2. Create a table named employees with the following columns:
+
+    - emp_id → INT(PRIMARY KEY)
+
+    - emp_name → VARCHAR(50)
+
+    - salary → FLOAT
+
+    - joining_date → DATE
+
+CREATE TABLE employees(
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary FLOAT,
+    joining_date DATE
+);
+
+3. Insert at least 5 records into the employees table.
+
+INSERT INTO employees(emp_id, emp_name, salary, joining_date) VALUES
+(1, 'Arjun', 55000.75, '2025-01-15'),
+(2, 'Bharath', 62000.40, '2019-03-22'),
+(3, 'Charan', 48000.90, '2026-07-10'),
+(4, 'Darshn', 71000.25, '2018-11-05'),
+(5, 'Eshvar', 53000.60, '2022-02-28');
+
+4. Write SQL queries to demonstrate the following functions:
+
+    Numeric Functions:
+        . ROUND() on salary
+SELECT emp_id, emp_name, ROUND(salary, 0) AS rounded_salary FROM employees;
+
+| id | emp_name | rounded_salary |
+|--- |--------- | -------------- |
+| 1  | Arjun    | 55001          |
+| 2  | Bharath  | 62000          |
+| 3  | Charan   | 48001          |
+| 4  | Darshn   | 71000          |
+| 5  | Eshvar   | 53001          |
+
+        . CEIL() on salary
+SELECT emp_id, emp_name, CEIL(salary) AS ceil_salary FROM employees;
+
+| id | emp_name | ceil_salary |
+|--- |--------- | ----------- |
+| 1  | Arjun    | 55001       |
+| 2  | Bharath  | 62001       |
+| 3  | Charan   | 48001       |
+| 4  | Darshn   | 71001       |
+| 5  | Eshvar   | 53001       |
+
+        . FLOOR() on salary
+SELECT emp_id, emp_name, FLOOR(salary) AS floor_salary FROM employees;
+
+| id | emp_name | floor_salary |
+|--- |--------- | ------------ |
+| 1  | Arjun    | 55000        |
+| 2  | Bharath  | 62000        |
+| 3  | Charan   | 48000        |
+| 4  | Darshn   | 71000        |
+| 5  | Eshvar   | 53000        |
+
+        . MOD(a, b) with suitable values
+SELECT emp_id, emp_name, MOD(emp_id, 3) AS mod_result FROM employees;
+
+| id | emp_name | mod_result |
+|--- |--------- | ---------- |
+| 1  | Arjun    | 1          | 
+| 2  | Bharath  | 2          |
+| 3  | Charan   | 0          |
+| 4  | Darshn   | 1          |
+| 5  | Eshvar   | 2          |
+
+
+    String Functions:
+        . CONCAT() employee name with a static string
+SELECT emp_id, CONCAT(emp_name, ' - Employee') AS concat_name FROM employees;
+
+| id | concat_name           |
+|--- |-----------------------|
+| 1  | Arjun - Employee      |
+| 2  | Bharath - Employee    |
+| 3  | Charan - Employee     |
+| 4  | Darshn - Employee     |
+| 5  | Eshvar - Employee     |
+
+        . LENGTH() of employee name
+SELECT emp_id, emp_name, LENGTH(emp_name) AS name_length FROM employees;
+
+| id | emp_name | name_length |
+|--- |--------- | ----------- |
+| 1  | Arjun    | 5           |
+| 2  | Bharath  | 8           |
+| 3  | Charan   | 6           |
+| 4  | Darshn   | 6           |
+| 5  | Eshvar   | 6           |
+
+        . UPPER() and LOWER()
+SELECT emp_id, UPPER(emp_name) AS upper_name, LOWER(emp_name) AS lower_name FROM employees;
+
+| id | upper_name | lower_name |
+|--- |---------    | --------- |
+| 1  | ARJUN       | arjun    |
+| 2  | BHARATH     | bharath  |
+| 3  | CHARAN      | charan   |   
+| 4  | DARSZN      | darshn   |
+| 5  | ESHVAR      | eshvar   |
+
+        . REPLACE() to replace part of a string
+SELECT emp_id, REPLACE(emp_name, 'a', '@') AS replaced_name FROM employees;
+
+|id | emp_name |
+|---|--------- |
+| 1 | Arjun    |
+| 2 | Bh@r@th  |
+| 3 | Ch@r@n   |
+| 4 | D@rshn   |
+| 5 | Eshv@r   |
+
+        . SUBSTRING() to extract part of employee name
+SELECT emp_id, SUBSTRING(emp_name, 1, 5) AS substring_name FROM employees;
+
+| id | emp_name |
+|--- |--------- |
+| 1  | Arjun    |
+| 2  | Bhara    |
+| 3  | Chara    |
+| 4  | Darsh    |
+| 5  | Eshva    |
+
+    Date Functions:
+
+        . CURDATE()
+SELECT CURDATE() AS current_date;
+26-02-2026
+
+        . CURTIME()
+SELECT CURTIME() AS current_time;
+11:45:30
+
+        . NOW()
+SELECT NOW() AS current_datetime;
+26-02-2026 11:45:30
+
+        . DATEDIFF() between current date and joining_date
+SELECT emp_id, emp_name, DATEDIFF(CURDATE(), joining_date) AS days_since_joining FROM employees;
+| id | emp_name | days_since_joining |
+|--- |--------- |------------------- |
+| 1  | Arjun    | 407                |
+| 2  | Bharath  | 2577               |
+| 3  | Charan   | -365               |
+| 4  | Darshn   | 2900               |
+| 5  | Eshvar   | 365                |
+
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+|| Task 2: Python – Loops                                                                                                                                                                               ||
+||                                                                                                                                                                                                      ||
+|| Objective: Understand looping concepts and loop control statements.                                                                                                                                  ||
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
+1. Write a Python program using a while loop:
+    - Print numbers from 1 to N
+    - Take N as user input
+# Using a while loop to print numbers from 1 to N
+N = int(input("Enter a number (N): "))
+i = 1
+while i <= N:
+    print(i)
+    i += 1
+# output1: If user inputs 5, it will print: 1 2 3 4 5
+# output2: If user inputs 10, it will print: 1 2 3 4 5 6 7 8 9 10
+
+2. Write a Python program using a for loop:
+    - Print numbers from 1 to 10
+# Using a for loop to print numbers from 1 to 10
+print("\nNumbers from 1 to 10:")
+for num in range(1, 11):
+    print(num)
+# output: It will print: 1 2 3 4 5 6 7 8 9 10
+
+    - Print even numbers between 1 and 20
+# Print even numbers between 1 and 20
+print("\nEven numbers between 1 and 20:")
+for num in range(1, 21):
+    if num % 2 == 0:
+        print(num)
+# output: It will print: 2 4 6 8 10 12 14 16 18 20
+
+3. Demonstrate usage of range():
+    - range(n)
+    - range(start, end)
+    - range(start, end, step)
+# Demonstrating usage of range()
+print("\nDemonstrating range():")
+print("range(n):", list(range(5)))  # range(0, 5)
+print("range(start, end):", list(range(3, 8)))  # range(3, 8)
+print("range(start, end, step):", list(range(2, 20, 3)))  # range(2, 20, 3)
+# output:
+# range(n): [0, 1, 2, 3, 4]
+# range(start, end): [3, 4, 5, 6, 7]
+# range(start, end, step): [2, 5, 8, 11, 14, 17]
+
+4. Write examples using loop control statements:
+    - break
+    - continue
+# Examples using loop control statements
+print("\nUsing break:")
+for num in range(1, 11):
+    if num == 5:
+        print("Breaking the loop at number:", num)
+        break
+    print(num)
+# output: It will print: 
+#                       1 2 3 4 
+#                       Breaking the loop at number: 5
+
+
+print("\nUsing continue:")
+for num in range(1, 11):
+    if num % 2 == 0:
+        print("Skipping even number:", num)
+        continue
+    print(num)
+# output: It will print: 1 
+#                        Skipping even number: 2 
+#                        3 
+#                        Skipping even number: 4 
+#                        5 
+#                        Skipping even number: 6 
+#                        7 
+#                        Skipping even number: 8 
+#                        9 
+#                        Skipping even number: 10
+
+5. Print a message once the loop execution is completed.
+print("\nLoop execution completed.")
+# output: It will print: Loop execution completed.
