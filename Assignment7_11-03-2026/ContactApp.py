@@ -9,11 +9,11 @@ mydatabase = mysql.connector.connect(
 
 mycursor = mydatabase.cursor()
 
-# quiry = "CREATE TABLE IF NOT EXISTS contacts (name VARCHAR(255) unique, email VARCHAR(255) unique, phone VARCHAR(255) unique)"
+quiry = "CREATE TABLE IF NOT EXISTS contacts (name VARCHAR(255) unique, email VARCHAR(255) unique, phone VARCHAR(255) unique)"
 
-# mycursor.execute(quiry)
+mycursor.execute(quiry)
 
-# print("table exists")
+print("table exists")
 
 #########################################################################
 #CRUD operations: Create, Read, Update, Delete                        #
@@ -84,8 +84,8 @@ class Contact:
         self.connectionobj.close()
         print("connection closed")
 
-info1 = Contact()
-info1.AddContact("kiaran", "kiaran@.com", "164567890")
+# info1 = Contact()
+# info1.AddContact("kiaran", "kiaran@.com", "164567890")
 # info1.update_contact("Tarun", "tarun@.com")
 # info1.delete_contact("tarun@.com")
 # info1.view_contact()
